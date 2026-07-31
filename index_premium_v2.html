@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Friendship Day ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Arial}
+body{background:#000;overflow:hidden;height:100vh;display:flex;justify-content:center;align-items:center}
+.star,.heart,.fire{position:absolute}
+.star{width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+.heart{color:#ff4da6;text-shadow:0 0 12px #ff4da6;animation:rise 8s linear infinite}
+@keyframes rise{from{transform:translateY(100vh)}to{transform:translateY(-120px);opacity:0}}
+#gift{z-index:5;text-align:center;cursor:pointer;color:#fff}
+#gift .box{font-size:95px;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+.card{display:none;position:relative;z-index:4;width:380px;padding:28px;border-radius:24px;text-align:center;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);box-shadow:0 0 30px #ff4da6}
+img{width:220px;height:220px;border-radius:50%;object-fit:cover;border:4px solid #ff4da6;box-shadow:0 0 25px #ff4da6;animation:zoom 8s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+h1{color:#ff66b3;margin:15px 0}
+#typing{color:#fff;white-space:pre-line;min-height:150px;line-height:1.7}
+button{margin-top:15px;padding:10px 24px;border:none;border-radius:30px;background:#ff4da6;color:#fff;cursor:pointer}
+.fire{width:5px;height:5px;border-radius:50%;animation:boom 1.2s ease-out forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y));opacity:0}}
+</style></head>
+<body>
+<div id="gift"><div class="box">🎁</div><h2>Open My Message</h2></div>
+<div class="card" id="card">
+<img src="yogita.jpg">
+<h1>Yogita ❤️</h1>
+<div id="typing"></div>
+<audio id="music" loop><source src="song.mp3" type="audio/mpeg"></audio>
+</div>
+<script>
+const msg=`Happy Friendship Day Dada ❤️
+
+Thank you for being with me.
+
+You are the most special and precious person in my life.
+
+I Love You A Lot ❤️`;
+let i=0;
+function type(){if(i<msg.length){typing.innerHTML+=msg.charAt(i++);setTimeout(type,55);}}
+gift.onclick=()=>{gift.style.display='none';card.style.display='block';type();const m=document.getElementById('music');m.autoplay=true;m.play().catch(()=>{});}
+setInterval(()=>{let h=document.createElement('div');h.className='heart';h.innerHTML='❤';h.style.left=Math.random()*100+'vw';h.style.fontSize=(10+Math.random()*15)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),8000)},180);
+for(let i=0;i<120;i++){let s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';document.body.appendChild(s);}
+function burst(x,y){for(let i=0;i<50;i++){let f=document.createElement('div');f.className='fire';f.style.background=`hsl(${Math.random()*360},100%,60%)`;let a=Math.random()*6.28,r=60+Math.random()*90;f.style.left=x+'px';f.style.top=y+'px';f.style.setProperty('--x',Math.cos(a)*r+'px');f.style.setProperty('--y',Math.sin(a)*r+'px');document.body.appendChild(f);setTimeout(()=>f.remove(),1200);}}
+setTimeout(()=>{burst(innerWidth*0.3,150);burst(innerWidth*0.7,220);burst(innerWidth*0.5,120);},500);
+</script>
+</body></html>
